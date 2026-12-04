@@ -1,0 +1,45 @@
+/**
+ * MOVE-hub design tokens
+ * Bron: MOVE-hub kleurgids (projectdocument "MOVE-colour-guide.md").
+ * Pas kleuren en lettertypen alleen hier aan.
+ */
+:root {
+  /* Palet */
+  --navy:   #002C5F;  /* donker anker (UT Darkblue) */
+  --blue:   #0077B3;  /* VU Amsterdam */
+  --green:  #009C82;  /* Saxion */
+  --forest: #00675A;  /* UT Darkgreen */
+  --aqua:   #52BCCE;  /* ROC Aventus */
+  --lime:   #B8D836;  /* ROC Aventus, accent */
+  --coral:  #E2476C;  /* ROC Aventus, accent */
+
+  /* Neutralen */
+  --ink:        #1E2328;
+  --grey:       #686B6E;
+  --grey-light: #AFB1B3;
+  --bg:         #F7F8F8;
+  --bg-alt:     #F0F1F2;
+  --white:      #FFFFFF;
+  --line:       #E1E3E5;
+
+  /* Lichte tinten voor vlakken (afgeleid, geen tekstkleur) */
+  --blue-tint:  #E6F1F7;
+  --green-tint: #E5F5F2;
+  --aqua-tint:  #EAF7FA;
+  --lime-tint:  #F4F9E1;
+  --coral-tint: #FCEDF1;
+
+  /* Verloop zoals in het logo */
+  --gradient: linear-gradient(90deg, var(--blue) 0%, var(--green) 100%);
+
+  /* Typografie: Plus Jakarta Sans voor alle tekst in de app (terugval Arial) */
+  --font-head: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+  --font-body: 'Plus Jakarta Sans', Arial, Helvetica, sans-serif;
+
+  /* Vorm */
+  --radius-lg: 24px;
+  --radius:    16px;
+  --radius-sm: 12px;
+  --shadow:    0 1px 2px rgba(0, 44, 95, .06), 0 8px 24px -12px rgba(0, 44, 95, .18);
+  --tap:       48px; /* minimale aanraakhoogte */
+}

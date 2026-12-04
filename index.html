@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beweegdobbelsteen · MOVE-hub</title>
+<meta name="description" content="Tik op de dobbelsteen en beweeg even: korte oefeningen voor op kantoor of thuis, van MOVE-hub.">
+<meta name="theme-color" content="#002C5F">
+<link rel="icon" href="assets/logo/move-logo-light.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/css/tokens.css">
+<link rel="stylesheet" href="src/css/app.css">
+</head>
+<body>
+
+<!-- Iconen: lijn-iconen (24×24, lijndikte 2). Gebruik: <svg class="ic"><use href="#i-naam"/></svg> -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-volume-off" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 16.5v-5M12 7.5h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2M10 21v-3h4v3"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 16.5V21"/><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4.5a3 3 0 0 0 3 4.5M17 6h2.5a3 3 0 0 1-3 4.5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/></symbol>
+  <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
+  <!-- Categorieën -->
+  <symbol id="i-dumbbell" viewBox="0 0 24 24"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></symbol>
+  <symbol id="i-footprints" viewBox="0 0 24 24"><ellipse cx="8" cy="15.5" rx="2.6" ry="4.2"/><ellipse cx="16" cy="8.5" rx="2.6" ry="4.2"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5 4.2 12.8a4.9 4.9 0 0 1 6.9-6.9l.9.9.9-.9a4.9 4.9 0 0 1 6.9 6.9z"/><path d="M3.5 12.5h4l1.8-2.8 2.7 5 1.8-2.2h6.7"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-14.6 5.9L3.5 15.5"/><path d="M3.5 12a8.5 8.5 0 0 1 14.6-5.9l2.4 2.4"/><path d="M20.5 3.5v5h-5M3.5 20.5v-5h5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <!-- Gewoontes -->
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9"/><path d="M12 12c0-4 3-7 8-7 0 4-3 7-8 7z"/><path d="M12 14.5c0-3-2.5-5-6-5 0 3 2.5 5 6 5z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2.5 4.5 14H11l-1 7.5L18.5 10H12z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3.5V15M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h3.5"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+</svg>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="https://www.move-hub.nl" target="_blank" rel="noopener" aria-label="MOVE-hub website">
+      <img class="brand__logo" src="assets/logo/move-logo-light.svg" alt="MOVE-hub" width="132" height="80">
+    </a>
+    <div class="topbar__actions">
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="Geluid aan of uit" aria-pressed="true"><svg class="ic"><use href="#i-volume"/></svg></button>
+      <button id="btn-info" class="icon-btn" type="button" aria-label="Over MOVE-hub"><svg class="ic"><use href="#i-info"/></svg></button>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="Instellingen en oefeningen"><svg class="ic"><use href="#i-sliders"/></svg></button>
+    </div>
+  </div>
+  <div class="gradient-bar" aria-hidden="true"></div>
+</header>
+
+<main class="wrap">
+
+  <h1 class="page-title">Beweegdobbelsteen</h1>
+
+  <div class="mode-switch" role="radiogroup" aria-label="Waar beweeg je?">
+    <button type="button" class="mode-switch__btn" data-mode="kantoor" role="radio"><svg class="ic"><use href="#i-building"/></svg> Op kantoor</button>
+    <button type="button" class="mode-switch__btn" data-mode="thuis" role="radio"><svg class="ic"><use href="#i-home"/></svg> Thuis</button>
+  </div>
+
+  <!-- Speelkaart: dobbelsteen + oefening + aantal + timer -->
+  <section class="card play" id="play">
+    <button type="button" class="goal-badge" id="goal-badge" aria-label="Doel aanpassen"></button>
+
+    <button type="button" class="play__roll" id="roll-area" aria-label="Gooi de dobbelsteen">
+      <span class="scene" id="dice-scene"><span class="cube" id="cube"></span></span>
+      <span class="play__draw" id="draw">
+        <span class="cat-icon cat-icon--lg tone-navy" id="draw-icon"><svg class="ic"><use href="#i-dice"/></svg></span>
+        <span class="draw__title" id="draw-title">Tik op de dobbelsteen</span>
+        <span class="draw__cat" id="draw-cat">en beweeg even</span>
+      </span>
+    </button>
+
+    <div class="play__result" id="result" hidden>
+      <div class="amount" aria-live="polite">
+        <span class="amount__value" id="res-amount"></span>
+        <span class="amount__explain" id="res-explain"></span>
+      </div>
+
+      <p class="result__desc" id="res-desc"></p>
+
+      <!-- Timer: alleen bij tijdsoefeningen -->
+      <div class="timer" id="timer" hidden>
+        <div class="timer__row">
+          <span class="timer__display" id="timer-display">00:30</span>
+          <div class="timer__controls">
+            <button type="button" class="btn btn--small btn--light" id="btn-timer-main"></button>
+            <button type="button" class="btn btn--small btn--ghost-dark btn--icon" id="btn-timer-reset" aria-label="Timer opnieuw"><svg class="ic"><use href="#i-reset"/></svg></button>
+          </div>
+        </div>
+        <div class="progress"><div class="progress__bar" id="timer-progress"></div></div>
+        <span class="timer__status" id="timer-status"></span>
+      </div>
+
+    </div>
+
+    <div class="play__foot">
+      <label class="toggle">
+        <span class="switch"><input type="checkbox" id="tgl-auto"><span></span></span>
+        <span>Timer start automatisch</span>
+      </label>
+      <button type="button" class="link-btn" id="btn-open-pool"><span id="pool-count">0</span> oefeningen</button>
+    </div>
+  </section>
+
+  <!-- Trackrecord -->
+  <section class="card track" id="track">
+    <div class="track__head">
+      <h2>Trackrecord</h2>
+      <div class="track__actions">
+        <button type="button" class="btn btn--small btn--outline" id="btn-share"><svg class="ic"><use href="#i-share"/></svg> Delen</button>
+        <button type="button" class="link-btn link-btn--muted" id="btn-clear-track">Wissen</button>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="track-list"></div>
+  </section>
+
+  <!-- Nieuwe gewoonte (uitklapblok) -->
+  <details class="card habit">
+    <summary class="habit__summary">
+      <span class="cat-icon tone-green"><svg class="ic"><use href="#i-sprout"/></svg></span>
+      <span class="habit__title">Nieuwe gewoonte?<span class="habit__sub">Vier tips om het vol te houden</span></span>
+      <svg class="ic habit__chev"><use href="#i-chevron"/></svg>
+    </summary>
+    <ul class="habit__list">
+      <li>
+        <span class="habit__check"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span class="habit__text">Begin klein</span>
+        <span class="tip"><button type="button" class="tip__btn" aria-label="Toelichting: begin klein" aria-describedby="tip-1"><svg class="ic"><use href="#i-info"/></svg></button>
+          <span class="tip__bubble" role="tooltip" id="tip-1">Een kleine, haalbare stap, zoals drie oefeningen per dag, hou je makkelijker vol dan een groot voornemen. Lukt het een paar keer, dan krijg je vertrouwen om uit te breiden.</span></span>
+      </li>
+      <li>
+        <span class="habit__check"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span class="habit__text">Samen met anderen</span>
+        <span class="tip"><button type="button" class="tip__btn" aria-label="Toelichting: samen met anderen" aria-describedby="tip-2"><svg class="ic"><use href="#i-info"/></svg></button>
+          <span class="tip__bubble" role="tooltip" id="tip-2">Spreek af met collega's of huisgenoten. Samen bewegen is gezelliger, en een afspraak met een ander sla je minder snel over.</span></span>
+      </li>
+      <li>
+        <span class="habit__check"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span class="habit__text">Maak er een routine van</span>
+        <span class="tip"><button type="button" class="tip__btn" aria-label="Toelichting: maak er een routine van" aria-describedby="tip-3"><svg class="ic"><use href="#i-info"/></svg></button>
+          <span class="tip__bubble" role="tooltip" id="tip-3">Koppel het aan een vast moment, bijvoorbeeld na elke vergadering of bij het koffiezetten. Hoe vaker je het op hetzelfde moment doet, hoe automatischer het wordt. Dat duurt meestal weken tot maanden, en een keer overslaan is geen ramp.</span></span>
+      </li>
+      <li>
+        <span class="habit__check"><svg class="ic"><use href="#i-check"/></svg></span>
+        <span class="habit__text">Motivatie ontstaat</span>
+        <span class="tip"><button type="button" class="tip__btn" aria-label="Toelichting: motivatie ontstaat" aria-describedby="tip-4"><svg class="ic"><use href="#i-info"/></svg></button>
+          <span class="tip__bubble" role="tooltip" id="tip-4">Wacht niet tot je er zin in hebt. Zin komt vaak pas tijdens of na het bewegen: begin gewoon, de motivatie volgt.</span></span>
+      </li>
+    </ul>
+  </details>
+
+  <p class="disclaimer">Beweeg binnen je eigen grenzen. Stop bij pijn, duizeligheid of benauwdheid. Heb je klachten of een blessure? Overleg eerst met een (sport)arts of fysiotherapeut.</p>
+</main>
+
+<footer class="footer">
+  <div class="wrap">MOVE-hub · Mobilizing Optimal Vitality &amp; Exercise · <a href="https://www.move-hub.nl" target="_blank" rel="noopener">move-hub.nl</a></div>
+</footer>
+
+<!-- Popup: doel bij openen -->
+<dialog class="sheet sheet--compact" id="goal-dialog" aria-labelledby="goal-title">
+  <div class="sheet__body goal">
+    <span class="goal__icon"><svg class="ic"><use href="#i-flag"/></svg></span>
+    <h2 id="goal-title">Hoeveel oefeningen ga je doen?</h2>
+    <p class="muted">Een klein doel helpt om het ook echt te doen.</p>
+    <div class="stepper">
+      <button type="button" class="stepper__btn" id="goal-minus" aria-label="Minder"><svg class="ic"><use href="#i-minus"/></svg></button>
+      <output class="stepper__value" id="goal-value" aria-live="polite">3</output>
+      <button type="button" class="stepper__btn" id="goal-plus" aria-label="Meer"><svg class="ic"><use href="#i-plus"/></svg></button>
+    </div>
+    <button type="button" class="btn btn--roll" id="goal-start" autofocus>Afgesproken</button>
+    <button type="button" class="link-btn link-btn--muted" id="goal-skip">Zonder doel verder</button>
+  </div>
+</dialog>
+
+<!-- Popup: doel gehaald -->
+<dialog class="sheet sheet--compact" id="cheer-dialog" aria-labelledby="cheer-title">
+  <div class="sheet__body goal">
+    <span class="goal__icon goal__icon--win"><svg class="ic"><use href="#i-trophy"/></svg></span>
+    <h2 id="cheer-title">Doel gehaald!</h2>
+    <p id="cheer-text"></p>
+    <p class="goal__ask" id="cheer-ask">Zullen we er nog 2 doen?</p>
+    <button type="button" class="btn btn--roll" id="cheer-more" autofocus>Ja, nog 2!</button>
+    <button type="button" class="link-btn link-btn--muted" id="cheer-stop">Klaar voor nu</button>
+  </div>
+</dialog>
+
+<!-- Popup: delen -->
+<dialog class="sheet" id="share-dialog" aria-labelledby="share-title">
+  <div class="sheet__head">
+    <div>
+      <h2 id="share-title">Deel je beweegmomenten</h2>
+      <p class="muted">Inspireer collega's, vrienden of familie</p>
+    </div>
+    <button type="button" class="icon-btn" data-close aria-label="Sluiten"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sheet__body share">
+    <div class="share__preview-wrap" id="share-preview-wrap"><img class="share__preview" id="share-preview" alt="Deelkaart met je beweegmomenten van vandaag"></div>
+    <div class="share__actions">
+      <button type="button" class="btn btn--roll" id="share-native" hidden><svg class="ic"><use href="#i-share"/></svg> Delen</button>
+      <div class="share__row">
+        <button type="button" class="btn btn--outline" id="share-download"><svg class="ic"><use href="#i-download"/></svg> Afbeelding opslaan</button>
+        <button type="button" class="btn btn--outline" id="share-copy"><svg class="ic"><use href="#i-copy"/></svg> Tekst kopiëren</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<!-- Popup: Over MOVE-hub -->
+<dialog class="sheet" id="info-dialog" aria-labelledby="info-title">
+  <div class="sheet__head">
+    <h2 id="info-title">Over MOVE-hub</h2>
+    <button type="button" class="icon-btn" data-close aria-label="Sluiten"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="sheet__body about">
+    <img class="about__logo" src="assets/logo/move-logo-light.svg" alt="" width="180" height="109">
+    <p>MOVE-hub is een netwerkorganisatie van Saxion, Vrije Universiteit Amsterdam, Universiteit Twente en ROC Aventus die wetenschap, technologie en kennis over sport en vitaliteit in de praktijk brengt. Als centraal aanspreekpunt werken we aan zelfredzaamheid met de thema's prestatieoptimalisatie, vitaliteit en weerbaarheid, voor sport, onderwijs, arbeid, gezond ouder worden en veiligheid.</p>
+    <div class="about__group">
+      <span class="label">Thema's</span>
+      <div class="chips">
+        <span class="chip chip--blue">Prestatieoptimalisatie</span>
+        <span class="chip chip--green">Vitaliteit</span>
+        <span class="chip chip--aqua">Weerbaarheid</span>
+      </div>
+    </div>
+    <div class="about__group">
+      <span class="label">Domeinen</span>
+      <div class="chips">
+        <span class="chip">Sport</span><span class="chip">Onderwijs</span><span class="chip">Arbeid</span>
+        <span class="chip">Gezond ouder worden</span><span class="chip">Veiligheid</span>
+      </div>
+    </div>
+    <div class="about__group">
+      <span class="label">Partners</span>
+      <p class="about__partners">Saxion · Vrije Universiteit Amsterdam · Universiteit Twente · ROC Aventus</p>
+    </div>
+    <div class="about__group">
+      <span class="label">Zo werkt de dobbelsteen</span>
+      <p class="about__how">Tik op de dobbelsteen. De ogen bepalen het aantal: bij herhalingsoefeningen het aantal herhalingen, bij tijdsoefeningen ogen × 10 seconden. De oefening wordt los daarvan getrokken en komt meteen in je trackrecord. Niet je ding? Tik binnen een paar seconden nog een keer, dan telt hij niet mee.</p>
+    </div>
+  </div>
+  <div class="sheet__foot">
+    <a class="btn btn--navy btn--block" href="https://www.move-hub.nl" target="_blank" rel="noopener">www.move-hub.nl <svg class="ic"><use href="#i-external"/></svg></a>
+  </div>
+</dialog>
+
+<!-- Popup: Instellingen & oefeningen -->
+<dialog class="sheet" id="settings-dialog" aria-labelledby="settings-title">
+  <div class="sheet__head">
+    <div>
+      <h2 id="settings-title">Instellingen</h2>
+      <p class="muted"><span id="pool-summary"></span></p>
+    </div>
+    <button type="button" class="icon-btn" data-close aria-label="Sluiten"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+
+  <div class="sheet__body">
+    <div class="panel panel--open">
+      <div class="form">
+        <label class="toggle">
+          <span class="switch"><input type="checkbox" id="set-auto"><span></span></span>
+          <span>Timer start automatisch na het gooien</span>
+        </label>
+        <label class="toggle">
+          <span class="switch"><input type="checkbox" id="set-ask-goal"><span></span></span>
+          <span>Bij openen vragen naar een doel</span>
+        </label>
+        <label class="toggle">
+          <span class="switch"><input type="checkbox" id="set-sound"><span></span></span>
+          <span>Geluid</span>
+        </label>
+        <div class="form__row">
+          <label>Herhalingen per oog
+            <select id="set-reps"><option value="1">1 (standaard)</option><option value="2">2</option><option value="3">3</option><option value="5">5</option></select>
+          </label>
+          <label>Seconden per oog
+            <select id="set-secs"><option value="5">5</option><option value="10">10 (standaard)</option><option value="15">15</option><option value="20">20</option></select>
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="section-title">Oefeningen die meedoen</h3>
+    <div class="mode-switch mode-switch--small" role="radiogroup" aria-label="Selectie voor">
+      <button type="button" class="mode-switch__btn" data-pool-mode="kantoor" role="radio"><svg class="ic"><use href="#i-building"/></svg> Op kantoor</button>
+      <button type="button" class="mode-switch__btn" data-pool-mode="thuis" role="radio"><svg class="ic"><use href="#i-home"/></svg> Thuis</button>
+    </div>
+    <div class="toolbar">
+      <div class="chips chips--scroll" id="cat-filter"></div>
+      <div class="toolbar__bulk">
+        <button type="button" class="link-btn" id="btn-all">Alles aan</button>
+        <button type="button" class="link-btn" id="btn-none">Alles uit</button>
+      </div>
+    </div>
+    <ul class="ex-list" id="ex-list"></ul>
+
+    <details class="panel">
+      <summary><svg class="ic"><use href="#i-pencil"/></svg> Eigen oefening toevoegen</summary>
+      <form id="custom-form" class="form">
+        <label>Naam <input name="title" required maxlength="40" placeholder="Bijv. Armcirkels"></label>
+        <div class="form__row">
+          <label>Categorie <select name="category" id="custom-category"></select></label>
+          <label>Soort
+            <select name="type">
+              <option value="reps">Herhalingen</option>
+              <option value="time">Tijd</option>
+            </select>
+          </label>
+        </div>
+        <fieldset class="form__checks">
+          <legend>Geschikt voor</legend>
+          <label class="check"><input type="checkbox" name="kantoor" checked> Op kantoor</label>
+          <label class="check"><input type="checkbox" name="thuis" checked> Thuis</label>
+          <label class="check"><input type="checkbox" name="perSide"> Aantal per kant</label>
+        </fieldset>
+        <label>Korte uitleg <textarea name="desc" required rows="3" maxlength="240" placeholder="Hoe doe je de oefening veilig? Noem geen aantallen: die komen van de dobbelsteen."></textarea></label>
+        <button type="submit" class="btn btn--primary">Toevoegen</button>
+      </form>
+    </details>
+
+    <button type="button" class="btn btn--danger" id="btn-reset"><svg class="ic"><use href="#i-reset"/></svg> <span>Instellingen terugzetten naar standaard</span></button>
+  </div>
+
+  <div class="sheet__foot">
+    <button type="button" class="btn btn--primary btn--block" data-close>Klaar</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="src/js/config.js"></script>
+<script src="src/js/data/exercises.js"></script>
+<script src="src/js/storage.js"></script>
+<script src="src/js/audio.js"></script>
+<script src="src/js/sharecard.js"></script>
+<script src="src/js/app.js"></script>
+</body>
+</html>
